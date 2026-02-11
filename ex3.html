@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  
+
+  <style>
+    body{ font-family: Arial; }
+    .container{ width: 900px; margin: 30px auto; }
+    input, select{ margin: 5px 0; }
+    table{ border-collapse: collapse; margin-top: 20px; width: 100%; }
+    th, td{ border: 1px solid black; padding: 6px; text-align: center; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h3>Formulaire</h3>
+
+  Code étudiant: <input type="text" id="code"><br>
+  Nom étudiant: <input type="text" id="nom"><br>
+  Prénom étudiant: <input type="text" id="prenom"><br>
+
+  Semestre:
+  <select id="semestre">
+    <option value="">Choisir </option>
+    <option value="1">Semestre 1</option>
+    <option value="2">Semestre 2</option>
+  </select>
+  <br><br>
+
+  Module 1: <input type="text" id="m1">
+  Module 2: <input type="text" id="m2">
+  Module 3: <input type="text" id="m3">
+  Module 4: <input type="text" id="m4">
+  Module 5: <input type="text" id="m5">
+  Module 6: <input type="text" id="m6">
+  <br><br>
+
+  <button onclick="ajouterEtudiant()">Ajouter</button>
+  <button onclick="vider()">Annuler</button>
+
+  <div id="msg" style="color:red; margin-top:10px;"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Code étudiant</th>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Semestre</th>
+        <th>Module 1</th>
+        <th>Module 2</th>
+        <th>Module 3</th>
+        <th>Module 4</th>
+        <th>Module 5</th>
+        <th>Module 6</th>
+        <th>Moyenne</th>
+        <th>Décision</th>
+      </tr>
+    </thead>
+    <tbody id="tbody">
+     
+    </tbody>
+  </table>
+</div>
+
+<script>
+function ajouterEtudiant(){
+  document.getElementById("msg").innerHTML = "";
+
+  
+  var code = document.getElementById("code").value
+  var nom = document.getElementById("nom").value
+  var prenom = document.getElementById("prenom").value
+  var semestre = document.getElementById("semestre").value;
+
+  var m1 = document.getElementById("m1").value
+  var m2 = document.getElementById("m2").value
+  var m3 = document.getElementById("m3").value
+  var m4 = document.getElementById("m4").value
+  var m5 = document.getElementById("m5").value
+  var m6 = document.getElementById("m6").value
+
+ 
+  if(code=="" || nom=="" || prenom=="" || semestre=="" ||
+     m1=="" || m2=="" || m3=="" || m4=="" || m5=="" || m6==""){
+    document.getElementById("msg").innerHTML = "Tous les champs sont obligatoires !";
+    return;
+  }
+
+
+  if(isNaN(m1)||isNaN(m2)||isNaN(m3)||isNaN(m4)||isNaN(m5)||isNaN(m6)){
+    document.getElementById("msg").innerHTML = "Les notes doivent être des nombres !";
+    return;
+  }
+
+  var notes = [m1,m2,m3,m4,m5,m6];
+
+
+  var somme = 0;
+  for(var i=0;i<notes.length;i++){
+    somme += notes[i];
+  }
+  var moyenne = somme / notes.length;
+
+
+  var eliminatoire = false;     
+  var nonValides = 0;          
+
+  for(var j=0;j<notes.length;j++){
+    if(notes[j] < 8){
+      eliminatoire = true;
+    }else if(notes[j] < 12){
+      nonValides++;
+    }
+  }
+
+  var decision = "";
+
+ 
+  if(eliminatoire || nonValides >= 3){
+    decision = "Semestre non validé";
+  }else{
+   
+    if(moyenne >= 12 && nonValides < 3){
+      decision = "Semestre Validé";
+    }else{
+      decision = "Semestre non validé";
+    }
+  }
+
+
+  var tr = "<tr>";
+  tr += "<td>"+code+"</td>";
+  tr += "<td>"+nom+"</td>";
+  tr += "<td>"+prenom+"</td>";
+  tr += "<td>"+semestre+"</td>";
+  tr += "<td>"+m1+"</td>";
+  tr += "<td>"+m2+"</td>";
+  tr += "<td>"+m3+"</td>";
+  tr += "<td>"+m4+"</td>";
+  tr += "<td>"+m5+"</td>";
+  tr += "<td>"+m6+"</td>";
+  tr += "<td>"+moyenne.toFixed(2)+"</td>";
+  tr += "<td>"+decision+"</td>";
+  tr += "</tr>";
+
+  document.getElementById("tbody").innerHTML += tr;
+
+
+  vider();
+}
+
+function vider(){
+  document.getElementById("code").value = "";
+  document.getElementById("nom").value = "";
+  document.getElementById("prenom").value = "";
+  document.getElementById("semestre").value = "";
+
+  document.getElementById("m1").value = "";
+  document.getElementById("m2").value = "";
+  document.getElementById("m3").value = "";
+  document.getElementById("m4").value = "";
+  document.getElementById("m5").value = "";
+  document.getElementById("m6").value = "";
+
+  document.getElementById("msg").innerHTML = "";
+}
+</script>
+
+</body>
+</html>

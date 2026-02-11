@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Exercice 2</title>
+
+<style>
+body{
+  font-family: Arial;
+}
+
+.container{
+  width:400px;
+  margin:auto;
+  margin-top:40px;
+}
+
+input{
+  width:100%;
+  margin-bottom:10px;
+}
+
+button{
+  width:100%;
+  margin-top:10px;
+}
+
+table{
+  margin-top:20px;
+  border-collapse:collapse;
+}
+
+td{
+  border:1px solid black;
+  padding:5px;
+  text-align:center;
+}
+.btn{
+  background-color: #003cbd;
+  color: white;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h3>Exercice 2</h3>
+
+Dimension du tableau
+<input type="text" id="dimension">
+
+La valeur minimale
+<input type="text" id="min">
+
+La valeur maximale
+<input type="text" id="max" >
+
+<button class="btn" onclick="generer()">Générez un tableau</button>
+
+<div id="resultat"></div>
+
+</div>
+
+<script>
+
+function generer(){
+
+  var dim = document.getElementById("dimension").value;
+  var min = document.getElementById("min").value;
+  var max = document.getElementById("max").value;
+
+  if(dim=="" || min=="" || max==""){
+    alert("Tous les champs sont obligatoires !");
+    return;
+  }
+
+  dim = parseInt(dim);
+  min = parseInt(min);
+  max = parseInt(max);
+
+  if(isNaN(dim) || isNaN(min) || isNaN(max)){
+    alert("Veuillez entrer des entiers !");
+    return;
+  }
+
+  if(min >= max){
+    alert("La valeur minimale doit être inférieure à la valeur maximale !");
+    return;
+  }
+
+  var html = "<table>";
+
+  for(var i=0; i<dim; i++){
+
+    if(i % 10 == 0){
+      html += "<tr>";
+    }
+
+    var nb = Math.floor(Math.random()*(max-min+1))+min;
+
+    html += "<td>"+nb+"</td>";
+
+    if(i % 10 == 9){
+      html += "</tr>";
+    }
+  }
+
+  if(dim % 10 != 0){
+    html += "</tr>";
+  }
+
+  html += "</table>";
+
+  document.getElementById("resultat").innerHTML = html;
+}
+
+</script>
+
+</body>
+</html>

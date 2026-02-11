@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>TP3 - Exercice 1</title>
+</head>
+<body>
+
+<h2>Formulaire d'inscription</h2>
+
+<form id="formulaire">
+
+    Nom: <input type="text" id="nom"><br><br>
+    Prenom: <input type="text" id="prenom"><br><br>
+    E-mail: <input type="text" id="email"><br><br>
+    Mot de passe: <input type="password" id="mdp"><br><br>
+    Resaisir le mot de passe: <input type="password" id="mdp2"><br><br>
+    Telephone: <input type="text" id="tel"><br><br>
+
+    Langue:
+    <select id="langue">
+        <option value="">Choisir</option>
+        <option>Anglais</option>
+        <option>Français</option>
+        <option>Arabe</option>
+    </select>
+    <br><br>
+
+    Commentaire:<br>
+    <textarea id="commentaire"></textarea>
+    <br><br>
+
+    <button type="button" onclick="valider()">Valider</button>
+    <button type="button" onclick="annuler()">Annuler</button>
+
+</form>
+
+<br>
+<div id="resultat"></div>
+
+<script>
+
+function valider() {
+
+    var nom = document.getElementById("nom").value;
+    var prenom = document.getElementById("prenom").value;
+    var email = document.getElementById("email").value;
+    var mdp = document.getElementById("mdp").value;
+    var mdp2 = document.getElementById("mdp2").value;
+    var tel = document.getElementById("tel").value;
+    var langue = document.getElementById("langue").value;
+    var commentaire = document.getElementById("commentaire").value;
+
+    if(nom=="" || prenom=="" || email=="" || mdp=="" || mdp2=="" || tel=="" || langue=="" || commentaire==""){
+        alert("Tous les champs sont obligatoires !");
+        return;
+    }
+
+    
+    if(mdp != mdp2){
+        alert("Les mots de passe ne correspondent pas !");
+        return;
+    }
+
+    
+    document.getElementById("resultat").innerHTML =
+        "<h3>Récapitulatif :</h3>" +
+        "Nom: " + nom + "<br>" +
+        "Prenom: " + prenom + "<br>" +
+        "Email: " + email + "<br>" +
+        "Telephone: " + tel + "<br>" +
+        "Langue: " + langue + "<br>" +
+        "Commentaire: " + commentaire;
+
+}
+
+function annuler() {
+
+    
+    document.getElementById("formulaire").reset();
+
+   
+    document.getElementById("resultat").innerHTML = "";
+
+}
+
+</script>
+
+</body>
+</html>
